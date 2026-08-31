@@ -1,0 +1,59 @@
+# Gangway downstream clients. This file is a plain YAML list (no wrapper key).
+# Each client is a federation leaf entity with entity_id {base_url}/clients/{id}.
+#
+# The following keys are gangway-specific:
+#   id, client_secret, auth_method, require_pkce, scopes
+#
+# Every other key is published as OpenID Relying Party metadata in the client's
+# entity configuration ({base}/clients/{cid}/.well-known/openid-federation) and
+# uses the OIDC metadata attribute names (client_name, redirect_uris, logo_uri,
+# client_uri, subject_type, ...). Arbitrary keys are published as extra
+# metadata.
+#
+# Fields gangway always overrides (must match what gangway actually does):
+#   scope (from the scopes gate), token_endpoint_auth_method (private_key_jwt),
+#   jwks_uri, client_registration_types (automatic).
+#
+# Fields that get a default but can be configured per client:
+#   response_types (default [code]), grant_types (default [authorization_code,
+#   refresh_token, device_code]), application_type (default web).
+#
+# auth_method: how the downstream RP authenticates to gangway's token endpoint.
+#   none | client_secret_basic | client_secret_post.
+#   When "none" the client is public and PKCE (S256) is enforced at the
+#   authorization endpoint.
+#
+# require_pkce: whether PKCE is enforced for public clients (auth_method
+#   "none"). Default true. Set to false to allow public clients to skip PKCE.
+#   Ignored for confidential clients.
+#
+# scopes: the scope gate enforced by gangway (also published as the metadata
+#   "scope").
+#
+# redirect_uris / post_logout_redirect_uris: registered for the client entity
+#   and enforced exactly by gangway.
+
+- id: rp-1
+  client_name: My RP
+  client_secret: s3cret
+  auth_method: client_secret_basic
+  scopes: [openid, profile, email]
+  redirect_uris:
+    - https://rp-1.example/callback
+  post_logout_redirect_uris:
+    - https://rp-1.example/logged-out
+  contacts:
+    - ops@rp-1.example
+  logo_uri: https://rp-1.example/logo.png
+  client_uri: https://rp-1.example
+  subject_type: public
+  # any other key is published as extra metadata
+  # my_custom_claim: value
+
+- id: rp-pub
+  client_name: Public RP
+  auth_method: none
+  require_pkce: false
+  scopes: [openid, email]
+  redirect_uris:
+    - https://rp-pub.example/callback

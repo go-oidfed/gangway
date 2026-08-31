@@ -1,0 +1,8 @@
+gangway
+*.log
+keys/
+config.yaml
+clients.yaml
+/.idea/
+/.junie/
+TODOs

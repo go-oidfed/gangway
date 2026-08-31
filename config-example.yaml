@@ -1,0 +1,72 @@
+server:
+  addr: :8080
+  # external URL of this gangway instance; the gangway intermediate authority
+  # entity id defaults to this value
+  base_url: https://gangway.example.com
+  path_prefix: /
+  tls:
+    enabled: false
+    cert: ""
+    key: ""
+
+logging:
+  internal:
+    level: info               # trace | debug | info | warn | error | fatal | panic
+    dir: ""                   # directory for log files (created if missing); empty disables file logging
+    stderr: true              # also log to stderr
+    stderr_format: console    # console | json (format for stderr output)
+    dir_format: json          # console | json (format for file output)
+  access:
+    dir: ""                   # directory for access log files (created if missing)
+    stderr: false             # also log access lines to stderr
+
+cache:
+  type: memory            # memory | redis
+  redis:
+    addr: localhost:6379
+    # username: ""
+    # password: ""
+    # db: 0
+  max_lifetime: 1h        # optional clamp for cache entry lifetimes
+
+federation:
+  # entity id of the gangway intermediate authority (defaults to server.base_url)
+  entity_id: https://gangway.example.com
+  # authority hints of the gangway IA; the IA must be covered by these to be
+  # trusted by the OPs
+  authority_hints:
+    - https://ta.example.com
+  trust_anchors:
+    - entity_id: https://ta.example.com
+      jwks_file: ""          # optional, for persistence
+      enable_jwks_update: true
+      key_poll_interval: 1h
+  op_discovery:
+    # use the trust anchor's entity collection endpoint when available,
+    # otherwise collect OPs locally using the go-oidfed library
+    use_entity_collection_endpoint: true
+    # resolve OP metadata through federation resolve endpoints when available
+    use_resolve_endpoint: true
+    entity_collection_interval: 5m
+    required_op_trust_marks: []     # optional: only expose OPs carrying these trust marks
+    excluded_ops: []
+    op_aliases: {}                  # optional: readable aliases for /ops/{alias}
+
+signing:
+  key_storage: /data/gangway/keys
+  federation:                       # IA + client federation signing keys
+    algs: [ES512]
+    default_alg: ES512
+    rsa_key_len: 2048               # RSA modulus length for RS* algorithms
+    key_rotation:
+      enabled: false
+      interval: 30d
+      overlap: 1h
+  oidc:                             # client OIDC signing keys (request objects, client assertions)
+    algs: [ES512, RS256]
+    default_alg: ES512
+    rsa_key_len: 2048
+    key_rotation:
+      enabled: false
+      interval: 30d
+      overlap: 1h
