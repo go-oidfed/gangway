@@ -3,7 +3,7 @@
 # CGO is required: the go-oidfed lib only compiles its PKCS#11 KMS (referenced
 # by lighthouse) when cgo is enabled. The result is statically linked so it runs
 # on the distroless static base image.
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 
 # jwx v4 uses encoding/json/v2, which requires the jsonv2 experiment

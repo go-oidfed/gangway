@@ -48,6 +48,14 @@ func (a *AuthorityHints) Update(_ string, _ model.AddAuthorityHint) (*model.Auth
 	return nil, errNotSupported
 }
 
+// Patch implements model.AuthorityHintsStore. Authority hints are seeded from
+// gangway's config and never modified at runtime, so this is a no-op.
+func (a *AuthorityHints) Patch(
+	_ string, _ map[string]any,
+) (*model.AuthorityHint, error) {
+	return nil, errNotSupported
+}
+
 // Delete implements model.AuthorityHintsStore.
 func (a *AuthorityHints) Delete(_ string) error {
 	return errNotSupported

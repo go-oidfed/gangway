@@ -139,6 +139,22 @@ func (s *Subordinates) UpdateJWKSByDBID(_ string, _ model.JWKS) (*model.JWKS, er
 	return nil, errNotSupported
 }
 
+// Enroll implements model.SubordinateStorageBackend. The embedded Lighthouse
+// only reads its subordinates; enrollment happens through gangway's clients
+// file (seeded via Seed), so this is a no-op.
+func (s *Subordinates) Enroll(
+	_ string, _ model.Status, _ model.JWKS, _ []model.SubordinateEntityType,
+) error {
+	return errNotSupported
+}
+
+// TransitionStatusByDBID implements model.SubordinateStorageBackend.
+func (s *Subordinates) TransitionStatusByDBID(
+	_ string, _ model.Status, _ model.Status,
+) (bool, error) {
+	return false, errNotSupported
+}
+
 // UpdateJWKSByEntityID implements model.SubordinateStorageBackend.
 func (s *Subordinates) UpdateJWKSByEntityID(_ string, _ model.JWKS) error {
 	return errNotSupported

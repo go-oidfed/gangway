@@ -90,11 +90,11 @@ func htmlEscape(s string) string {
 	return r.Replace(s)
 }
 
-func uiInfoFor(e *oidfed.CollectedEntity, entityType string) *oidfed.UIInfo {
-	if e == nil || e.UIInfos == nil {
+func entityInfoFor(e *oidfed.CollectedEntity, entityType string) *oidfed.EntityTypeInfo {
+	if e == nil || e.EntityInfos == nil {
 		return nil
 	}
-	info, ok := e.UIInfos[entityType]
+	info, ok := e.EntityInfos[entityType]
 	if !ok {
 		return nil
 	}
@@ -102,31 +102,31 @@ func uiInfoFor(e *oidfed.CollectedEntity, entityType string) *oidfed.UIInfo {
 }
 
 func displayName(e *oidfed.CollectedEntity) string {
-	if info := uiInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil && info.DisplayName != "" {
+	if info := entityInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil && info.DisplayName != "" {
 		return info.DisplayName
 	}
-	if info := uiInfoFor(e, oidfedconst.EntityTypeFederationEntity); info != nil && info.DisplayName != "" {
+	if info := entityInfoFor(e, oidfedconst.EntityTypeFederationEntity); info != nil && info.DisplayName != "" {
 		return info.DisplayName
 	}
 	return ""
 }
 
 func description(e *oidfed.CollectedEntity) string {
-	if info := uiInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
+	if info := entityInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
 		return info.Description
 	}
 	return ""
 }
 
 func keywords(e *oidfed.CollectedEntity) []string {
-	if info := uiInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
+	if info := entityInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
 		return info.Keywords
 	}
 	return nil
 }
 
 func logoURI(e *oidfed.CollectedEntity) string {
-	if info := uiInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
+	if info := entityInfoFor(e, oidfedconst.EntityTypeOpenIDProvider); info != nil {
 		return info.LogoURI
 	}
 	return ""

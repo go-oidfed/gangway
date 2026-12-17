@@ -41,6 +41,12 @@ func (TrustMarkTypes) Update(_ string, _ model.AddTrustMarkType) (*model.TrustMa
 	return nil, nil
 }
 
+// Patch implements model.TrustMarkTypesStore. Gangway does not manage trust
+// mark types, so this stub is a no-op.
+func (TrustMarkTypes) Patch(_ string, _ model.PatchTrustMarkType) (*model.TrustMarkType, error) {
+	return nil, nil
+}
+
 // Delete implements model.TrustMarkTypesStore.
 func (TrustMarkTypes) Delete(_ string) error {
 	return nil
