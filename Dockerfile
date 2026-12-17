@@ -1,9 +1,8 @@
 # Build stage
 #
-# NOTE: go.mod currently uses `replace` directives pointing at the sibling
-# ../lib and ../lighthouse repositories. For a Docker build, publish the module
-# (or remove the replaces) so the dependencies can be resolved from the module
-# proxy, or copy the sibling repositories into the build context.
+# CGO is required: the go-oidfed lib only compiles its PKCS#11 KMS (referenced
+# by lighthouse) when cgo is enabled. The result is statically linked so it runs
+# on the distroless static base image.
 FROM golang:1.26 AS build
 WORKDIR /src
 
@@ -14,13 +13,11 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-# CGO is required: the go-oidfed lib only compiles its PKCS#11 KMS (referenced
-# by lighthouse) when cgo is enabled. The result is statically linked so it runs
-# on the distroless static base image.
 RUN CGO_ENABLED=1 go build -ldflags="-linkmode external -extldflags=-static" -o /gangway ./cmd/gangway
 
 # Runtime stage
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /gangway /usr/local/bin/gangway
 WORKDIR /data
+EXPOSE 8080
 ENTRYPOINT ["gangway"]

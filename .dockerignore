@@ -1,0 +1,9 @@
+.git/
+.github/
+.idea/
+.junie/
+*.md
+*.log
+keys/
+config.yaml
+clients.yaml
