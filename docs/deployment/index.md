@@ -33,4 +33,13 @@ This section covers deployment and operational aspects of Gangway.
 
     [:octicons-arrow-right-24: Endpoints](endpoints.md)
 
+-   :material-clipboard-check:{ .lg .middle } **Prerequisites & Caveats**
+
+    ---
+
+    What an RP needs to support in order to use Gangway, and caveats to
+    consider.
+
+    [:octicons-arrow-right-24: Prerequisites & Caveats](prerequisites.md)
+
 </div>
