@@ -1,0 +1,86 @@
+site_name: Gangway
+site_url: https://go-oidfed.github.io/gangway
+site_author: Gabriel Zachmann
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      media: "(prefers-color-scheme: dark)"
+      primary: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      media: "(prefers-color-scheme: light)"
+      primary: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  logo: assets/logo-icon.svg
+  favicon: assets/logo-icon.svg
+  features:
+    - navigation.tabs
+    - navigation.instant
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.integrate
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+  navigation_depth: 4
+  hljs_languages:
+    - shell session
+    - yaml
+    - json
+markdown_extensions:
+  - toc:
+      permalink: true
+  - attr_list
+  - abbr
+  - admonition
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+plugins:
+  - search
+  - awesome-pages:
+      collapse_single_pages: true
+  - macros
+  - social
+  - privacy
+  - markdown-exec
+extra:
+  version:
+    provider: mike
+    default: main
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/go-oidfed/gangway
+    - icon: fontawesome/brands/docker
+      link: https://hub.docker.com/r/oidfed/gangway
+    - icon: fontawesome/solid/paper-plane
+      link: mailto:oidfed@lists.kit.edu
+  generator: false
+copyright: Copyright &copy; 2025 - 2026 Karlsruhe Institute of Technology
+extra_css:
+  - stylesheets/extra.css
+  - stylesheets/admonitions.css
