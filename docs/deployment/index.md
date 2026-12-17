@@ -33,6 +33,15 @@ This section covers deployment and operational aspects of Gangway.
 
     [:octicons-arrow-right-24: Endpoints](endpoints.md)
 
+-   :material-map-marker-path:{ .lg .middle } **Usage Scenarios**
+
+    ---
+
+    Scenarios for connecting an RP to one OP, a known set of OPs, or a large
+    dynamic set of OPs — and how to configure each.
+
+    [:octicons-arrow-right-24: Usage Scenarios](scenarios.md)
+
 -   :material-clipboard-check:{ .lg .middle } **Prerequisites & Caveats**
 
     ---

@@ -6,3 +6,5 @@ clients.yaml
 /.idea/
 /.junie/
 TODOs
+
+/.cache

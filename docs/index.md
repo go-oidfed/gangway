@@ -37,6 +37,15 @@ It is built on the
 
     [:octicons-arrow-right-24: Deployment](deployment/index.md)
 
+-   :material-map-marker-path:{ .lg .middle } **Usage Scenarios**
+
+    ---
+
+    Connect an RP to one OP, a known set of OPs, or a large dynamic set of
+    OPs — and how to configure each.
+
+    [:octicons-arrow-right-24: Usage Scenarios](deployment/scenarios.md)
+
 </div>
 
 ## How It Works

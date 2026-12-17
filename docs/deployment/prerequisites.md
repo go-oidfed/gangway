@@ -6,6 +6,39 @@ icon: material/clipboard-check
 
 # Prerequisites & Caveats
 
+## What an OP Must Support
+
+The OP must participate in the federation gangway is configured for and
+support the OpenID-Federation mechanisms gangway relies on:
+
+- **OpenID-Federation** — the OP must be a federation entity resolvable under
+  one of the configured trust anchors, with a valid trust chain to it.
+- **Automatic client registration** — the OP must accept federation-based
+  automatic client registration
+  (`client_registration_types: [automatic]`); there is no classic/static
+  client registration between gangway's clients and the OP.
+- **`private_key_jwt` client authentication** — gangway authenticates its
+  clients to the OP with client assertions signed with the client's OIDC
+  keys.
+- **Signed request objects (JAR)** — gangway sends the authorization request
+  as a signed request object on behalf of its clients; optionally PAR, if the
+  OP offers a pushed authorization request endpoint.
+- **The proxied flows** — the authorization code flow (and, if used, the
+  device authorization flow), served at the endpoints gangway translates:
+  `authorize`, `token`, `device_authorization`, and `par`.
+- **PKCE (S256)** — enforced by gangway for public clients, so the OP must
+  accept it (but could be disabled).
+
+## What the Trust Authority Must Support
+
+The trust anchor (and any intermediate authorities on the path) must:
+
+- **Cover the gangway IA** — the gangway intermediate authority must be
+  enrolled in the federation: it lists the trust anchor in
+  `federation.authority_hints`, and the trust anchor (or a covered
+  intermediate) must issue a subordinate statement for it, so OPs can resolve
+  the client trust chains.
+
 ## What a Downstream RP Must Support
 
 Gangway speaks standard OIDC to the downstream RP, but the RP must be able to
