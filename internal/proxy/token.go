@@ -2,14 +2,14 @@ package proxy
 
 import (
 	oidfed "github.com/go-oidfed/lib"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 // handleToken authenticates the downstream client, translates the token
 // request (client_id + client authentication), forwards it to the real OP, and
 // returns the token response verbatim. It handles the authorization_code,
 // refresh_token, and device_code grants.
-func (a *App) handleToken(ctx *fiber.Ctx) error {
+func (a *App) handleToken(ctx fiber.Ctx) error {
 	alias := ctx.Params(routeParamOP)
 	opm, ok := a.resolveOP(ctx, alias)
 	if !ok {

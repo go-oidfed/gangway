@@ -4,10 +4,10 @@ import (
 	"time"
 
 	oidfed "github.com/go-oidfed/lib"
-	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/adaptor"
-	fiberlogger "github.com/gofiber/fiber/v2/middleware/logger"
-	"github.com/gofiber/fiber/v2/middleware/recover"
+	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/adaptor"
+	fiberlogger "github.com/gofiber/fiber/v3/middleware/logger"
+	"github.com/gofiber/fiber/v3/middleware/recover"
 
 	"github.com/go-oidfed/gangway/internal/config"
 	"github.com/go-oidfed/gangway/internal/entity"
@@ -26,12 +26,10 @@ type App struct {
 }
 
 var fiberConfig = fiber.Config{
-	ReadTimeout:    10 * time.Second,
-	WriteTimeout:   30 * time.Second,
-	IdleTimeout:    150 * time.Second,
-	ReadBufferSize: 8192,
-	ErrorHandler:   handleError,
-	Network:        "tcp",
+	ReadTimeout:  10 * time.Second,
+	WriteTimeout: 30 * time.Second,
+	IdleTimeout:  150 * time.Second,
+	ErrorHandler: handleError,
 }
 
 // New creates the gangway application and registers all routes.
@@ -44,7 +42,7 @@ func New(
 	app := fiber.New(fiberConfig)
 	app.Use(recover.New())
 	app.Use(fiberlogger.New(fiberlogger.Config{
-		Output: logger.AccessWriter(),
+		Stream: logger.AccessWriter(),
 	}))
 	a := &App{
 		cfg:      cfg,
@@ -80,13 +78,16 @@ func (a *App) registerRoutes() {
 func (a *App) Start() error {
 	if a.cfg.Server.TLS.Enabled {
 		logger.Info("starting gangway with TLS enabled")
-		return a.fiber.ListenTLS(a.cfg.Server.Addr, a.cfg.Server.TLS.Cert, a.cfg.Server.TLS.Key)
+		return a.fiber.Listen(a.cfg.Server.Addr, fiber.ListenConfig{
+			CertFile:    a.cfg.Server.TLS.Cert,
+			CertKeyFile: a.cfg.Server.TLS.Key,
+		})
 	}
 	logger.Infof("starting gangway on %s", a.cfg.Server.Addr)
-	return a.fiber.Listen(a.cfg.Server.Addr)
+	return a.fiber.Listen(a.cfg.Server.Addr, fiber.ListenConfig{ListenerNetwork: "tcp"})
 }
 
-func handleError(ctx *fiber.Ctx, err error) error {
+func handleError(ctx fiber.Ctx, err error) error {
 	code := fiber.StatusInternalServerError
 	if e, ok := err.(*fiber.Error); ok {
 		code = e.Code

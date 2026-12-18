@@ -423,7 +423,7 @@ func TestAccessLogging(t *testing.T) {
 	for _, line := range strings.Split(buf.String(), "\n") {
 		fields := strings.Split(line, " | ")
 		if len(fields) >= 6 {
-			counts[fields[5]]++
+			counts[strings.TrimSpace(fields[5])]++
 		}
 	}
 	for _, route := range routes {

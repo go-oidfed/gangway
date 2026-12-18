@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/go-oidfed/lib/oidfedconst"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 
 	"github.com/go-oidfed/gangway/internal/logger"
 )
@@ -12,7 +12,7 @@ import (
 // handleOPDiscovery serves the per-OP OIDC discovery document. Endpoints that
 // gangway proxies are rewritten to gangway URLs; all other endpoints point
 // directly at the upstream OP. The issuer stays the real OP issuer.
-func (a *App) handleOPDiscovery(ctx *fiber.Ctx) error {
+func (a *App) handleOPDiscovery(ctx fiber.Ctx) error {
 	alias := ctx.Params(routeParamOP)
 	entityID, ok := a.registry.EntityIDFor(alias)
 	if !ok {

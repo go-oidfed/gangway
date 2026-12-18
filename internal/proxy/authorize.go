@@ -9,7 +9,7 @@ import (
 
 	oidfed "github.com/go-oidfed/lib"
 	"github.com/go-oidfed/lib/oidfedconst"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 
 	"github.com/go-oidfed/gangway/internal/entity"
 	"github.com/go-oidfed/gangway/internal/logger"
@@ -25,7 +25,7 @@ func upstreamPKCESupported(opm *oidfed.OpenIDProviderMetadata) bool {
 // handleAuthorize validates a downstream authorization request, signs a
 // request object for the client entity, and redirects the browser to the real
 // OP (using PAR when the OP requires or supports it).
-func (a *App) handleAuthorize(ctx *fiber.Ctx) error {
+func (a *App) handleAuthorize(ctx fiber.Ctx) error {
 	alias := ctx.Params(routeParamOP)
 	opm, ok := a.resolveOP(ctx, alias)
 	if !ok {
@@ -58,10 +58,10 @@ func (a *App) handleAuthorize(ctx *fiber.Ctx) error {
 
 	// Pass through an already-issued request_uri (e.g. from the PAR endpoint).
 	if requestURI := authParam(ctx, paramRequestURI); requestURI != "" {
-		return ctx.Redirect(authRedirect(opm.AuthorizationEndpoint, url.Values{
+		return ctx.Redirect().Status(fiber.StatusFound).To(authRedirect(opm.AuthorizationEndpoint, url.Values{
 			paramClientID:   {client.EntityID()},
 			paramRequestURI: {requestURI},
-		}), fiber.StatusFound)
+		}))
 	}
 
 	params := url.Values{}
@@ -87,7 +87,7 @@ func (a *App) handleAuthorize(ctx *fiber.Ctx) error {
 	usePAR := opm.PushedAuthorizationRequestEndpoint != "" && opm.RequirePushedAuthorizationRequests
 	useJAR := opm.RequestParameterSupported || opm.RequireSignedRequestObject || usePAR
 	if !useJAR {
-		return ctx.Redirect(authRedirect(opm.AuthorizationEndpoint, params), fiber.StatusFound)
+		return ctx.Redirect().Status(fiber.StatusFound).To(authRedirect(opm.AuthorizationEndpoint, params))
 	}
 
 	requestValues := make(map[string]any, len(params))
@@ -107,16 +107,16 @@ func (a *App) handleAuthorize(ctx *fiber.Ctx) error {
 		return a.doPAR(ctx, opm.PushedAuthorizationRequestEndpoint, opm.AuthorizationEndpoint, client, reqJWT)
 	}
 
-	return ctx.Redirect(authRedirect(opm.AuthorizationEndpoint, url.Values{
+	return ctx.Redirect().Status(fiber.StatusFound).To(authRedirect(opm.AuthorizationEndpoint, url.Values{
 		paramClientID: {client.EntityID()},
 		paramRequest:  {string(reqJWT)},
-	}), fiber.StatusFound)
+	}))
 }
 
 // doPAR pushes the signed request object to the real OP and redirects the
 // browser to the authorization endpoint with the returned request_uri.
 func (a *App) doPAR(
-	ctx *fiber.Ctx,
+	ctx fiber.Ctx,
 	parEndpoint, authEndpoint string,
 	client *entity.ClientEntity,
 	reqJWT []byte,
@@ -151,10 +151,10 @@ func (a *App) doPAR(
 		logger.WithError(err).Error("invalid PAR response")
 		return fiber.NewError(fiber.StatusBadGateway, "invalid PAR response")
 	}
-	return ctx.Redirect(authRedirect(authEndpoint, url.Values{
+	return ctx.Redirect().Status(fiber.StatusFound).To(authRedirect(authEndpoint, url.Values{
 		paramClientID:   {client.EntityID()},
 		paramRequestURI: {parRes.RequestURI},
-	}), fiber.StatusFound)
+	}))
 }
 
 // authRedirect builds an authorization endpoint URL from query parameters.

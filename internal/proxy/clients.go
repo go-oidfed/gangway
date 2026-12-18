@@ -2,14 +2,14 @@ package proxy
 
 import (
 	"github.com/go-oidfed/lib/oidfedconst"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 
 	"github.com/go-oidfed/gangway/internal/logger"
 )
 
 // handleClientEntityConfiguration serves the self-issued entity configuration
 // of a client.
-func (a *App) handleClientEntityConfiguration(ctx *fiber.Ctx) error {
+func (a *App) handleClientEntityConfiguration(ctx fiber.Ctx) error {
 	client := a.entities.Lookup(ctx.Params(routeParamCID))
 	if client == nil {
 		return fiber.NewError(fiber.StatusNotFound, "unknown client")
@@ -24,7 +24,7 @@ func (a *App) handleClientEntityConfiguration(ctx *fiber.Ctx) error {
 }
 
 // handleClientOIDCJWKS serves the current OIDC public keys of a client.
-func (a *App) handleClientOIDCJWKS(ctx *fiber.Ctx) error {
+func (a *App) handleClientOIDCJWKS(ctx fiber.Ctx) error {
 	client := a.entities.Lookup(ctx.Params(routeParamCID))
 	if client == nil {
 		return fiber.NewError(fiber.StatusNotFound, "unknown client")

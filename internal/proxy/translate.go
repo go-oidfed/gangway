@@ -11,7 +11,7 @@ import (
 
 	oidfed "github.com/go-oidfed/lib"
 	"github.com/go-oidfed/lib/oidfedconst"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 
 	"github.com/go-oidfed/gangway/internal/entity"
 	"github.com/go-oidfed/gangway/internal/logger"
@@ -20,7 +20,7 @@ import (
 
 // authParam returns a parameter value from the query string (GET) or the
 // form body (POST), as used by OIDC authorization requests.
-func authParam(ctx *fiber.Ctx, key string) string {
+func authParam(ctx fiber.Ctx, key string) string {
 	if v := ctx.Query(key); v != "" {
 		return v
 	}
@@ -29,7 +29,7 @@ func authParam(ctx *fiber.Ctx, key string) string {
 
 // downstreamClientID determines the downstream client_id from the request,
 // either the form field or HTTP basic auth credentials.
-func downstreamClientID(ctx *fiber.Ctx) string {
+func downstreamClientID(ctx fiber.Ctx) string {
 	if id := ctx.FormValue(paramClientID); id != "" {
 		return id
 	}
@@ -42,7 +42,7 @@ func downstreamClientID(ctx *fiber.Ctx) string {
 }
 
 // oidcError writes an OAuth/OIDC error response.
-func oidcError(ctx *fiber.Ctx, status int, code, description string) error {
+func oidcError(ctx fiber.Ctx, status int, code, description string) error {
 	ctx.Status(status)
 	return ctx.JSON(
 		map[string]string{
@@ -53,7 +53,7 @@ func oidcError(ctx *fiber.Ctx, status int, code, description string) error {
 }
 
 // resolveOP resolves the OP metadata for the given route alias.
-func (a *App) resolveOP(ctx *fiber.Ctx, alias string) (*oidfed.OpenIDProviderMetadata, bool) {
+func (a *App) resolveOP(ctx fiber.Ctx, alias string) (*oidfed.OpenIDProviderMetadata, bool) {
 	entityID, ok := a.registry.EntityIDFor(alias)
 	if !ok {
 		_ = oidcError(ctx, fiber.StatusNotFound, oidfed.NotFound, "unknown OP")
@@ -68,7 +68,7 @@ func (a *App) resolveOP(ctx *fiber.Ctx, alias string) (*oidfed.OpenIDProviderMet
 }
 
 // lookupClient finds the client entity by the downstream client_id.
-func (a *App) lookupClient(ctx *fiber.Ctx, clientID string) *entity.ClientEntity {
+func (a *App) lookupClient(ctx fiber.Ctx, clientID string) *entity.ClientEntity {
 	if clientID == "" {
 		_ = oidcError(ctx, fiber.StatusUnauthorized, oidfed.InvalidClient, "missing client_id")
 		return nil
@@ -83,7 +83,7 @@ func (a *App) lookupClient(ctx *fiber.Ctx, clientID string) *entity.ClientEntity
 
 // checkScopes verifies the requested scope is a subset of the client's allowed
 // scopes. An empty request scope is rejected.
-func checkScopes(ctx *fiber.Ctx, client *entity.ClientEntity, scope string) bool {
+func checkScopes(ctx fiber.Ctx, client *entity.ClientEntity, scope string) bool {
 	requested := strings.Fields(scope)
 	if len(requested) == 0 {
 		_ = oidcError(ctx, fiber.StatusBadRequest, errorInvalidScope, "no scope requested")
@@ -103,7 +103,7 @@ func checkScopes(ctx *fiber.Ctx, client *entity.ClientEntity, scope string) bool
 }
 
 // checkRedirectURI verifies the redirect_uri is registered for the client.
-func checkRedirectURI(ctx *fiber.Ctx, client *entity.ClientEntity, redirectURI string) bool {
+func checkRedirectURI(ctx fiber.Ctx, client *entity.ClientEntity, redirectURI string) bool {
 	if slices.Contains(client.Config().RedirectURIS, redirectURI) {
 		return true
 	}
@@ -126,7 +126,7 @@ func clientIDMatches(client *entity.ClientEntity, presented string) bool {
 // authenticateDownstreamClient authenticates the downstream RP against the
 // proxy according to the client's configured token endpoint auth method.
 func authenticateDownstreamClient(
-	ctx *fiber.Ctx,
+	ctx fiber.Ctx,
 	client *entity.ClientEntity,
 	formClientID string,
 ) bool {
@@ -206,7 +206,7 @@ func decodeBase64(s string) (string, error) {
 }
 
 // formParams copies all form body parameters of the request.
-func formParams(ctx *fiber.Ctx) url.Values {
+func formParams(ctx fiber.Ctx) url.Values {
 	values := url.Values{}
 	ctx.Request().PostArgs().VisitAll(
 		func(key, value []byte) {
@@ -218,7 +218,7 @@ func formParams(ctx *fiber.Ctx) url.Values {
 
 // forwardForm POSTs the form to the upstream endpoint and returns the response
 // verbatim (status, content-type, body).
-func forwardForm(ctx *fiber.Ctx, target string, form url.Values) error {
+func forwardForm(ctx fiber.Ctx, target string, form url.Values) error {
 	resp, err := http.PostForm(target, form)
 	if err != nil {
 		logger.WithError(err).Error("upstream request failed")

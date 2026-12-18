@@ -2,13 +2,13 @@ package proxy
 
 import (
 	oidfed "github.com/go-oidfed/lib"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 // handleDeviceAuthorization authenticates the downstream client, applies the
 // scope gate, and forwards the device authorization request to the real OP with
 // translated client authentication.
-func (a *App) handleDeviceAuthorization(ctx *fiber.Ctx) error {
+func (a *App) handleDeviceAuthorization(ctx fiber.Ctx) error {
 	alias := ctx.Params(routeParamOP)
 	opm, ok := a.resolveOP(ctx, alias)
 	if !ok {

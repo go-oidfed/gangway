@@ -2,7 +2,7 @@ package proxy
 
 import (
 	oidfed "github.com/go-oidfed/lib"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 
 	"github.com/go-oidfed/gangway/internal/logger"
 )
@@ -10,7 +10,7 @@ import (
 // handlePAR accepts a pushed authorization request from a downstream RP,
 // validates it, signs the request object, and pushes it to the real OP. The
 // returned request_uri is passed through.
-func (a *App) handlePAR(ctx *fiber.Ctx) error {
+func (a *App) handlePAR(ctx fiber.Ctx) error {
 	alias := ctx.Params(routeParamOP)
 	opm, ok := a.resolveOP(ctx, alias)
 	if !ok {

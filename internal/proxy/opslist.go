@@ -8,7 +8,7 @@ import (
 
 	oidfed "github.com/go-oidfed/lib"
 	"github.com/go-oidfed/lib/oidfedconst"
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 // OPInfo is the JSON representation of a supported OP.
@@ -43,7 +43,7 @@ func (a *App) opInfos() []OPInfo {
 }
 
 // handleOpsListJSON returns the list of supported OPs as JSON.
-func (a *App) handleOpsListJSON(ctx *fiber.Ctx) error {
+func (a *App) handleOpsListJSON(ctx fiber.Ctx) error {
 	return ctx.JSON(a.opInfos())
 }
 
@@ -67,7 +67,7 @@ td, th { border: 1px solid #ccc; padding: 0.5em 1em; text-align: left; }
 </html>`
 
 // handleOpsListHTML returns a simple HTML page listing the supported OPs.
-func (a *App) handleOpsListHTML(ctx *fiber.Ctx) error {
+func (a *App) handleOpsListHTML(ctx fiber.Ctx) error {
 	var rows strings.Builder
 	for _, info := range a.opInfos() {
 		name := info.DisplayName
