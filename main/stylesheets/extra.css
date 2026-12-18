@@ -1,0 +1,12 @@
+[data-md-color-scheme="slate"] {
+    --md-primary-fg-color: #006491;
+    --md-primary-fg-color--dark: #002250;
+    --md-primary-fg-color--light: #006491;
+    --md-accent-fg-color: #f5aa19;
+}
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: #006491;
+    --md-primary-fg-color--dark: #006491;
+    --md-primary-fg-color--light: #002250;
+    --md-accent-fg-color: #002250;
+}
