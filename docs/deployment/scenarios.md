@@ -73,3 +73,12 @@ support OpenID-Federation.
   as client id.
 - Must tolerate that new OPs appear (and previously listed OPs disappear)
   over time, as discovery re-runs.
+
+!!! warning "RP cannot handle multiple OPs?"
+
+    All these scenarios assume the RP can work with several OPs behind one
+    interface — e.g. by fetching `/ops.json` and pointing its requests at the
+    chosen OP's gangway URLs. If the RP can only ever talk to **one single
+    OP** but should reach more than one, gangway is not the right tool: it
+    does not present a single unified OP facade to the RP with per-request OP
+    selection. In that case a proper OIDC proxy must be used.
