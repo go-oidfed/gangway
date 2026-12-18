@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0  # mike needs full history for gh-pages branch
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
