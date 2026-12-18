@@ -5,10 +5,9 @@ go 1.27.0
 require (
 	github.com/go-oidfed/lib v0.16.0
 	github.com/go-oidfed/lighthouse v0.24.1-0.20261217082645-b368153334e0
-	github.com/gofiber/fiber/v2 v2.52.15
+	github.com/gofiber/fiber/v2 v2.52.16
 	github.com/lestrrat-go/jwx/v4 v4.7.2
 	github.com/pkg/errors v0.9.1
-	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
 	github.com/zachmann/go-utils v0.0.0-20260709061248-d06e3e0557c4
 	gopkg.in/yaml.v3 v3.0.1
@@ -20,7 +19,6 @@ require (
 	filippo.io/mldsa v1.0.0 // indirect
 	github.com/TwiN/gocache/v2 v2.4.0 // indirect
 	github.com/adam-hanna/arrayOperations v1.0.1 // indirect
-	github.com/andybalholm/brotli v1.2.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudflare/circl v1.6.5 // indirect
@@ -62,13 +60,13 @@ require (
 	github.com/molecule-man/go-brrr v1.3.1 // indirect
 	github.com/oschwald/maxminddb-golang v1.13.1 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
+	github.com/redis/go-redis/v9 v9.24.1 // indirect
 	github.com/scylladb/go-set v1.0.3-0.20200225121959-cc7b2070d91e // indirect
 	github.com/sirupsen/logrus v1.10.2 // indirect
 	github.com/thales-e-security/pool v0.0.2 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasthttp v1.78.0 // indirect
-	github.com/valyala/fastjson v1.6.10 // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
