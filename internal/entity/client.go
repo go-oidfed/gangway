@@ -88,7 +88,11 @@ func (c *ClientEntity) RPMetadata() *oidfed.OpenIDRelyingPartyMetadata {
 		m.ResponseTypes = []string{responseTypeCode}
 	}
 	if len(m.GrantTypes) == 0 {
-		m.GrantTypes = []string{grantTypeAuthorizationCode}
+		m.GrantTypes = []string{
+			grantTypeAuthorizationCode,
+			grantTypeRefreshToken,
+			grantTypeDeviceCode,
+		}
 	}
 	if m.ApplicationType == "" {
 		m.ApplicationType = "web"
