@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/go-oidfed/lib v0.16.0
-	github.com/go-oidfed/lighthouse v0.24.1-0.20261217082645-b368153334e0
+	github.com/go-oidfed/lighthouse v0.24.1
 	github.com/gofiber/fiber/v3 v3.8.0
 	github.com/lestrrat-go/jwx/v4 v4.7.2
 	github.com/pkg/errors v0.9.1

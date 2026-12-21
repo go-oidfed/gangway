@@ -34,8 +34,8 @@ github.com/go-jose/go-jose/v4 v4.1.8 h1:k38WifTutpGuqt6Imq9xW1OgCvnWFri0Nz7FnfiA
 github.com/go-jose/go-jose/v4 v4.1.8/go.mod h1:x4oUasVrzR7071A4TnHLGSPpNOm2a21K9Kf04k1rs08=
 github.com/go-oidfed/lib v0.16.0 h1:NwyVj2tZmsmAkSW/mlyFjV5Tyym5a9XGNVmFDX1oMao=
 github.com/go-oidfed/lib v0.16.0/go.mod h1:EJAahTcTUfXsYqlbQ7DJ4nxqAp6dyUMl0G+Oxl19uYw=
-github.com/go-oidfed/lighthouse v0.24.1-0.20261217082645-b368153334e0 h1:5bhIpD+8ON5MLDO3neKAEs+HREZTOambE0JgB5HWKtU=
-github.com/go-oidfed/lighthouse v0.24.1-0.20261217082645-b368153334e0/go.mod h1:f2MZ6oZDvKcBU9vbB+h9bUTRZhbdMDlM8NIV4Be/ed4=
+github.com/go-oidfed/lighthouse v0.24.1 h1:/RdAu4c82DWAYQWJq5QTUa/+4U246xXuZTtZlfBZSCo=
+github.com/go-oidfed/lighthouse v0.24.1/go.mod h1:sH7doK57/xCIygRJ2kilaxzMvjRuWysJMweuh/BAP6M=
 github.com/go-resty/resty/v2 v2.17.2 h1:FQW5oHYcIlkCNrMD2lloGScxcHJ0gkjshV3qcQAyHQk=
 github.com/go-resty/resty/v2 v2.17.2/go.mod h1:kCKZ3wWmwJaNc7S29BRtUhJwy7iqmn+2mLtQrOyQlVA=
 github.com/go-sql-driver/mysql v1.10.0 h1:Q+1LV8DkHJvSYAdR83XzuhDaTykuDx0l6fkXxoWCWfw=
